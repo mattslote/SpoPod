@@ -294,3 +294,9 @@ dialog#contact-modal h2 { margin-top: 0; }
 .field-grid input, .field-grid select { font: inherit; padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--text); }
 .est-lines li.sub { margin-top: -6px; color: var(--muted); font-size: .8rem; }
 .pkg:has(input:disabled) { opacity: .5; cursor: not-allowed; }
+
+/* Estimator: select arrow inset, hidden fields */
+.field-grid select { appearance: none; -webkit-appearance: none; padding-right: 44px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%236b5d54' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; }
+.field-grid label[hidden] { display: none; }
+.pkg-price s { color: var(--muted); font-weight: 400; margin-right: 4px; }
+.field-grid + .pkgs { margin-top: 14px; }

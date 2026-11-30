@@ -4,7 +4,7 @@ import site from '../data/site.json';
 
 // Prices in dollars. Everything on the page reads from here.
 const P = {
-  startup: 500,      // one time, waived with a 1 year commitment
+  startup: 500,      // one time, free for terms of 12 months or longer
   episode: 350,      // recording + edit, one camera
   extraCamera: 75,   // each additional camera, per episode
   studio: 200,       // per episode, only if a studio is needed
@@ -28,20 +28,6 @@ const schema = [
 
       <div class="est-grid">
         <div class="est-card">
-          <h2>Getting started</h2>
-          <div class="pkgs">
-            <label class="pkg addon">
-              <input type="checkbox" id="startup" checked />
-              <span class="pkg-body"><strong>Show development</strong><span class="pkg-note">We develop the concept, find music and graphics that fit, and settle on an episode format.</span></span>
-              <span class="pkg-price">${P.startup}<small>one time</small></span>
-            </label>
-            <label class="pkg addon">
-              <input type="checkbox" id="commit" />
-              <span class="pkg-body"><strong>I'll commit to a one year contract</strong><span class="pkg-note">The one time development fee is waived, and the estimate covers 12 months.</span></span>
-              <span class="pkg-price">Fee waived</span>
-            </label>
-          </div>
-
           <h2>Your episodes</h2>
           <div class="field-grid">
             <label>How often will you record?
@@ -51,9 +37,6 @@ const schema = [
                 <option value="4" selected>Once a week</option>
                 <option value="8">Twice a week</option>
               </select>
-            </label>
-            <label>For how many months?
-              <input type="number" id="months" inputmode="numeric" min="1" max="36" step="1" value="3" />
             </label>
             <label>Cameras
               <select id="cameras">
@@ -76,6 +59,31 @@ const schema = [
             </label>
           </div>
           <p class="opt-help">Each episode includes recording and editing with one camera, at ${P.episode}. Extra cameras are ${P.extraCamera} each per episode. Vertical edits are short clips cut for social media at ${P.vertical} each, and in every group of three the third is free.</p>
+
+          <h2>How long will the show run?</h2>
+          <div class="field-grid">
+            <label>Term
+              <select id="term">
+                <option value="1">1 month</option>
+                <option value="3" selected>3 months</option>
+                <option value="6">6 months</option>
+                <option value="9">9 months</option>
+                <option value="12">12 months</option>
+                <option value="12+">More than 12 months</option>
+                <option value="other">Other</option>
+              </select>
+            </label>
+            <label id="months-wrap" hidden>Number of months
+              <input type="number" id="months" inputmode="numeric" min="1" max="60" step="1" value="18" />
+            </label>
+          </div>
+          <div class="pkgs">
+            <label class="pkg addon">
+              <input type="checkbox" id="startup" checked />
+              <span class="pkg-body"><strong>Show development</strong><span class="pkg-note">We develop the concept, find music and graphics that fit, and settle on an episode format. Free with a 12 month or longer term.</span></span>
+              <span class="pkg-price" id="startup-price">${P.startup}<small>one time</small></span>
+            </label>
+          </div>
 
           <h2>Where will we record?</h2>
           <div class="pkgs" role="radiogroup" aria-label="Recording space">
@@ -116,7 +124,9 @@ const schema = [
       var totalEl = document.getElementById('est-total');
       var perEl = document.getElementById('est-per');
       var startup = document.getElementById('startup');
-      var commit = document.getElementById('commit');
+      var termEl = document.getElementById('term');
+      var monthsWrap = document.getElementById('months-wrap');
+      var startupPrice = document.getElementById('startup-price');
       var freqEl = document.getElementById('freq');
       var monthsEl = document.getElementById('months');
       var monthEl = document.getElementById('est-month');
@@ -127,7 +137,12 @@ const schema = [
       dateEl.min = t.toISOString().slice(0, 10);
 
       function money(n) { return '$' + n.toLocaleString('en-US'); }
-      function months() { return commit.checked && startup.checked ? 12 : Math.min(36, Math.max(1, Math.floor(Number(monthsEl.value) || 1))); }
+      function months() {
+        var v = termEl.value;
+        if (v === '12+') return Math.min(60, Math.max(13, Math.floor(Number(monthsEl.value) || 13)));
+        if (v === 'other') return Math.min(60, Math.max(1, Math.floor(Number(monthsEl.value) || 1)));
+        return +v;
+      }
       var FREQ = { 1: 'once a month', 2: 'every other week', 4: 'once a week', 8: 'twice a week' };
       function dateText() {
         if (!dateEl.value) return 'not chosen yet';
@@ -141,8 +156,8 @@ const schema = [
         var paidV = v - Math.floor(v / 3);
         var out = [], total = 0;
         if (startup.checked) {
-          var waived = commit.checked;
-          out.push({ label: 'Show development', note: waived ? 'waived with a one year contract' : 'one time', amount: waived ? 0 : P.startup });
+          var waived = mo >= 12;
+          out.push({ label: 'Show development', note: waived ? 'free with a 12 month or longer term' : 'one time', amount: waived ? 0 : P.startup });
           if (!waived) total += P.startup;
         }
         var rec = n * P.episode;
@@ -168,7 +183,10 @@ const schema = [
       }
       function render() {
         var r = calc();
-        commit.disabled = !startup.checked;
+        var tv = termEl.value;
+        monthsWrap.hidden = !(tv === '12+' || tv === 'other');
+        monthsEl.min = tv === '12+' ? 13 : 1;
+        startupPrice.innerHTML = r.mo >= 12 ? '<s>$' + P.startup + '</s> Free<small>12 months or longer</small>' : '$' + P.startup + '<small>one time</small>';
         lines.textContent = '';
         r.lines.forEach(function (l) {
           var li = document.createElement('li');
@@ -180,11 +198,14 @@ const schema = [
         totalEl.textContent = money(r.total);
         perEl.textContent = money(r.perEp);
         monthEl.textContent = money(r.perMonth);
-        monthsEl.disabled = commit.checked && startup.checked;
-        if (monthsEl.disabled) monthsEl.value = 12;
       }
-      document.querySelectorAll('#startup, #commit, #freq, #cameras, #verticals, input[name=space]').forEach(function (el) { el.addEventListener('change', render); });
+      document.querySelectorAll('#startup, #term, #freq, #cameras, #verticals, input[name=space]').forEach(function (el) { el.addEventListener('change', render); });
       monthsEl.addEventListener('input', render);
+      termEl.addEventListener('change', function () {
+        if (termEl.value === '12+' && +monthsEl.value < 13) monthsEl.value = 18;
+        if (termEl.value === 'other' && !monthsEl.value) monthsEl.value = 2;
+        render();
+      });
       monthsEl.addEventListener('blur', function () { monthsEl.value = months(); render(); });
       render();
 
@@ -197,9 +218,8 @@ const schema = [
         if (!form.checkValidity()) { form.reportValidity(); return; }
         var r = calc();
         var f = new FormData(form);
-        var text = 'Frequency: ' + FREQ[r.epm] + ' for ' + r.mo + ' months (' + r.n + ' episodes)\nCameras: ' + r.cams + '\nVertical edits per episode: ' + r.v +
+        var text = 'Frequency: ' + FREQ[r.epm] + ' for ' + r.mo + (r.mo === 1 ? ' month' : ' months') + ' (' + r.n + ' episodes)\nCameras: ' + r.cams + '\nVertical edits per episode: ' + r.v +
           '\nRecording space: ' + (r.studio ? 'needs a studio' : 'own space') +
-          '\nOne year contract: ' + (commit.checked ? 'yes' : 'no') +
           '\nPreferred start: ' + dateText() + '\n\n' +
           r.lines.map(function (l) { return '- ' + l.label + ' = ' + money(l.amount) + (l.note ? ' (' + l.note + ')' : ''); }).join('\n') +
           '\nEstimated total: ' + money(r.total) + '\nPer episode: ' + money(r.perEp) + '\nPer month: ' + money(r.perMonth);

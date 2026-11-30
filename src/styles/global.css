@@ -316,3 +316,11 @@ html.dlg-open { overflow: hidden; }
 .inquire-box label { min-width: 0; display: grid; gap: 6px; }
 .inquire-box input, .inquire-box select, .inquire-box textarea { width: 100%; box-sizing: border-box; }
 .inquire-box select { appearance: none; -webkit-appearance: none; padding-right: 44px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23cfc4bb' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; }
+
+/* Estimator spacing: one rhythm (14px between controls, 10px for help text) */
+.est-card .opt-help { margin: 10px 0 0; line-height: 1.55; }
+.est-card .field-grid + .opt-help { margin-top: 14px; }
+.est-card .field-grid + .pkgs, .est-card .field-grid + .field-grid { margin-top: 14px; }
+.est-card h2 { margin: 30px 0 14px; }
+.est-card h2:first-child { margin-top: 0; }
+.est-card .field-grid label { gap: 8px; }

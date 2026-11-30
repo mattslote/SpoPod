@@ -254,3 +254,37 @@ dialog#contact-modal h2 { margin-top: 0; }
 .inquire a { color: #f2896a; }
 .inquire .btn { background: var(--persimmon); color: #2a1a12; }
 .site-footer { background: var(--bg); }
+
+/* ---- Cost estimator (/pricing) ---- */
+.price-wrap { padding: 64px 0 90px; }
+.price-wrap h1 { font-weight: 600; font-size: clamp(2rem, 4.5vw, 3rem); margin: 0 0 .3em; }
+.price-lead { max-width: 720px; margin-bottom: 32px; }
+.est-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+@media (max-width: 880px) { .est-grid { grid-template-columns: 1fr; } }
+.est-card { background: #f7f5f1; border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 26px 28px; }
+.est-card h2 { font-size: 1.1rem; margin: 26px 0 12px; }
+.est-card h2:first-child { margin-top: 0; }
+.opt-help { color: var(--muted); font-size: .88rem; margin: -4px 0 12px; }
+.pkgs { display: grid; gap: 10px; }
+.pkg { display: flex; align-items: center; gap: 14px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; cursor: pointer; }
+.pkg:hover { border-color: var(--accent); }
+.pkg:has(input:checked) { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+.pkg input { accent-color: var(--accent); width: 18px; height: 18px; flex: none; }
+.pkg-body { display: grid; gap: 2px; flex: 1; }
+.pkg-note { color: var(--muted); font-size: .85rem; }
+.pkg-price { font-weight: 600; text-align: right; white-space: nowrap; }
+.pkg-price small { display: block; font-weight: 400; color: var(--muted); font-size: .75rem; }
+#start-date { font: inherit; padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--text); }
+.est-summary { position: sticky; top: 90px; }
+@media (max-width: 880px) { .est-summary { position: static; } }
+.est-lines { list-style: none; padding: 0; margin: 0 0 16px; display: grid; gap: 8px; }
+.est-lines li { display: flex; justify-content: space-between; gap: 16px; font-size: .92rem; }
+.est-lines li span:last-child { white-space: nowrap; }
+.est-total { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--line); padding-top: 14px; }
+.est-total strong { font-size: 1.7rem; color: var(--accent); }
+.est-once { border-top: 0; padding-top: 4px; }
+.est-once strong { font-size: 1.1rem; }
+.est-note { color: var(--muted); font-size: .85rem; margin: 12px 0 0; }
+.est-form { display: grid; gap: 14px; margin-top: 20px; border-top: 1px solid var(--line); padding-top: 20px; }
+.est-form label { display: grid; gap: 6px; font-size: .9rem; }
+.est-form input, .est-form textarea { font: inherit; padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--text); }

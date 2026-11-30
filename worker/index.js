@@ -29,8 +29,9 @@ async function handleContact(request, env) {
   const cadence = clean(data.cadence, 80);
   const location = clean(data.location, 80);
   const message = clean(data.message, 5000);
+  const estimate = clean(data.estimate, 4000);
 
-  if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || !message) {
+  if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || (!message && !estimate)) {
     return json({ error: 'Please include your name, a valid email, and a message.' }, 400);
   }
 
@@ -44,14 +45,15 @@ async function handleContact(request, env) {
     ...(cadence ? [`Recording cadence: ${cadence}`] : []),
     ...(location ? [`Recording location: ${location}`] : []),
     '',
-    message,
+    ...(message ? [message] : ['(No message. The estimate below was sent from the cost estimator.)']),
+    ...(estimate ? ['', '--- Estimate from the website ---', estimate] : []),
   ];
 
   const msg = createMimeMessage();
   msg.setSender({ name: 'Spokane Podcast Website', addr: env.FROM_ADDRESS });
   msg.setRecipient(env.TO_ADDRESS);
   msg.setHeader('Reply-To', new Mailbox({ name: name.replace(/[<>"\r\n]/g, ''), addr: email }));
-  msg.setSubject(`New podcast inquiry from ${name.replace(/[\r\n]/g, ' ')}${format ? ` — ${format}` : ''}`);
+  msg.setSubject(`New podcast ${estimate ? 'estimate' : 'inquiry'} from ${name.replace(/[\r\n]/g, ' ')}${format ? ` — ${format}` : ''}`);
   msg.addMessage({ contentType: 'text/plain', data: lines.join('\n') });
 
   try {

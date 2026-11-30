@@ -250,5 +250,5 @@ dialog#contact-modal h2 { margin-top: 0; }
 .fieldset-note { font-size: .8rem; color: #8d909a; margin: -6px 0 0; }
 
 .brand .mark { height: 40px; width: auto; display: block; }
-.brand .word { display: grid; gap: 4px; font-size: .78rem; font-weight: 600; letter-spacing: .18em; line-height: 1; color: #fff; }
-.brand .word b { font-weight: 600; color: var(--accent); }
+.brand .word { display: grid; gap: 4px; font-size: .8rem; font-weight: 600; letter-spacing: .06em; line-height: 1; color: #fff; }
+.brand .word b { font-weight: 600; color: var(--accent); margin-right: .3em; }

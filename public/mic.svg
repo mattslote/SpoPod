@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 118 84" fill="none"><title>Microphone</title>
-<defs><mask id="k"><rect width="118" height="84" fill="#fff"/><circle cx="54" cy="46" r="6.5" fill="#000"/></mask></defs>
-<g fill="#e8a317" mask="url(#k)">
-<path d="M5 28a5 5 0 0 1 5-5h34v40H10a5 5 0 0 1-5-5z"/>
-<path d="M64 23h27c15 0 25 8 25 20s-10 20-25 20H64z"/>
-<path d="M49 22a5 5 0 0 1 5-5h0a5 5 0 0 1 5 5v50a5 5 0 0 1-5 5h0a5 5 0 0 1-5-5z"/>
-<rect x="50.5" y="2" width="7" height="18" rx="3.5"/>
-</g></svg>

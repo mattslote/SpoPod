@@ -212,11 +212,6 @@ dialog#contact-modal h2 { margin-top: 0; }
 .site-header { background: var(--ink); color: #fff; border-bottom: 0; }
 .site-header .wrap { height: 72px; }
 .brand { font-size: 1.3rem; font-weight: 500; color: #fff; text-decoration: none; letter-spacing: .01em; display: flex; align-items: center; gap: 12px; line-height: 1; }
-.brand { gap: 12px; }
-.brand .mark { height: 40px; width: auto; display: block; }
-.brand .word { display: grid; line-height: 1.02; font-size: 1.05rem; font-weight: 500; letter-spacing: .01em; }
-.brand .word span { display: block; }
-.brand b { font-weight: 700; color: var(--accent); }
 .nav a { color: #fff; font-size: .82rem; font-weight: 300; }
 .nav a.nav-cta { color: var(--accent-ink); }
 .menu-btn { color: #fff; border-color: #ffffff55; }
@@ -253,3 +248,5 @@ dialog#contact-modal h2 { margin-top: 0; }
 .inquire .status.err { color: #111; }
 .inquire a { color: var(--accent); }
 .fieldset-note { font-size: .8rem; color: #8d909a; margin: -6px 0 0; }
+
+.brand .mark { height: 38px; width: auto; display: block; }

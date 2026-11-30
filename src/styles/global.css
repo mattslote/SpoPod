@@ -325,3 +325,7 @@ html.dlg-open { overflow: hidden; }
 .est-card h2:first-child { margin-top: 0; }
 .est-card .field-grid label { gap: 8px; }
 .est-scope { background: #f7f5f1; border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 8px; padding: 12px 16px; margin: 0 0 24px; max-width: 760px; font-size: .95rem; }
+
+/* Home photo */
+.set-photo { margin: 28px 0 0; }
+.set-photo img { display: block; width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line); aspect-ratio: 16 / 10; object-fit: cover; object-position: 40% 50%; }

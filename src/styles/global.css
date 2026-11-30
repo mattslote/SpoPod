@@ -301,3 +301,18 @@ dialog#contact-modal h2 { margin-top: 0; }
 .pkg-price s { color: var(--muted); font-weight: 400; margin-right: 4px; }
 .field-grid + .pkgs { margin-top: 14px; }
 .site-footer .links { flex-wrap: wrap; gap: 8px 18px; }
+
+/* ---- Inquiry pop-up ---- */
+.inquire-dialog { border: 0; padding: 0; background: transparent; width: min(680px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow: visible; color: #f0eee9; }
+.inquire-dialog::backdrop { background: rgba(20, 12, 8, .6); backdrop-filter: blur(2px); }
+.inquire-box { position: relative; background: var(--ink); border-radius: 14px; padding: 36px 32px 32px; max-height: calc(100dvh - 24px); overflow-y: auto; }
+.inquire-box h2 { margin-top: 0; }
+.dlg-close { position: absolute; top: 10px; right: 14px; background: transparent; border: 0; color: #f0eee9; font-size: 2rem; line-height: 1; cursor: pointer; padding: 4px 10px; }
+.dlg-close:hover { color: #f2896a; }
+html.dlg-open { overflow: hidden; }
+@media (max-width: 640px) { .inquire-box { padding: 30px 18px 24px; } }
+.inquire-box .row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 640px) { .inquire-box .row { grid-template-columns: minmax(0, 1fr); } }
+.inquire-box label { min-width: 0; display: grid; gap: 6px; }
+.inquire-box input, .inquire-box select, .inquire-box textarea { width: 100%; box-sizing: border-box; }
+.inquire-box select { appearance: none; -webkit-appearance: none; padding-right: 44px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23cfc4bb' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; }

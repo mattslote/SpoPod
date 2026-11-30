@@ -4,6 +4,7 @@ import site from '../data/site.json';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Analytics from '../components/Analytics.astro';
+import ContactForm from '../components/ContactForm.astro';
 
 interface Props { title?: string; description?: string; schema?: object[]; noindex?: boolean; }
 const { title, description = site.description, schema = [], noindex = false } = Astro.props;
@@ -63,5 +64,31 @@ const ld = {
     <Header />
     <main id="main"><slot /></main>
     <Footer />
+    <dialog id="inquire-dialog" class="inquire-dialog" aria-labelledby="inquire-title">
+      <div class="inquire-box inquire">
+        <button type="button" class="dlg-close" aria-label="Close" data-close>&times;</button>
+        <p class="eyebrow">Inquire</p>
+        <h2 id="inquire-title">Tell me about your show</h2>
+        <p class="muted">Share what you have in mind. I reply with a few questions and a written quote.</p>
+        <ContactForm />
+      </div>
+    </dialog>
+    <script is:inline>
+      (function () {
+        var dlg = document.getElementById('inquire-dialog');
+        if (!dlg || typeof dlg.showModal !== 'function') return;
+        function open() { if (!dlg.open) { dlg.showModal(); document.documentElement.classList.add('dlg-open'); } }
+        function close() { dlg.close(); }
+        dlg.addEventListener('close', function () { document.documentElement.classList.remove('dlg-open'); });
+        dlg.addEventListener('click', function (e) { if (e.target === dlg || e.target.closest('[data-close]')) close(); });
+        document.addEventListener('click', function (e) {
+          var a = e.target.closest && e.target.closest('a[href]');
+          if (!a) return;
+          var h = a.getAttribute('href');
+          if (h === '#inquire' || h === '/#inquire') { e.preventDefault(); open(); }
+        });
+        if (location.hash === '#inquire') open();
+      })();
+    </script>
   </body>
 </html>

@@ -65,7 +65,7 @@ async function handleContact(request, env) {
       message: err?.message,
       cause: err?.cause ? String(err.cause) : undefined,
     }));
-    return json({ error: 'Could not send your message. Please email matt@12acrefilms.com directly.' }, 502);
+    return json({ error: 'Could not send your message. Please email hello@spopod.com directly.' }, 502);
   }
   return json({ ok: true });
 }

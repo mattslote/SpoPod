@@ -48,7 +48,7 @@ async function handleContact(request, env) {
   ];
 
   const msg = createMimeMessage();
-  msg.setSender({ name: '12 Acre Podcasts Website', addr: env.FROM_ADDRESS });
+  msg.setSender({ name: 'Spokane Podcasts Website', addr: env.FROM_ADDRESS });
   msg.setRecipient(env.TO_ADDRESS);
   msg.setHeader('Reply-To', new Mailbox({ name: name.replace(/[<>"\r\n]/g, ''), addr: email }));
   msg.setSubject(`New podcast inquiry from ${name.replace(/[\r\n]/g, ' ')}${format ? ` — ${format}` : ''}`);

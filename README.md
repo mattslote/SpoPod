@@ -1,4 +1,4 @@
-# SpoPod (12 Acre Podcasts)
+# Spokane Podcasts (SpoPod)
 
 Astro static site served by a Cloudflare Worker (static assets + `/api/contact`). Same stack as 12acrefilms and 12acrelive. Live at https://spopod.com.
 

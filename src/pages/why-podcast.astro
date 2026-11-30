@@ -1,0 +1,86 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+
+const reasons = [
+  { h: 'Trust builds while people listen', p: 'Someone who hears you talk for 30 minutes knows how you think before you ever meet. That familiarity shortens the road from stranger to customer, donor or supporter.' },
+  { h: 'You reach people who chose you', p: 'Nobody stumbles into a podcast episode by accident. Listeners and viewers press play because they want what you talk about, so the audience you build is already interested.' },
+  { h: 'You become the known voice', p: 'A show about your field, your city or your cause puts you in the position of the person who knows. Regular episodes make that visible in a way a website page never will.' },
+  { h: 'One conversation, many pieces of content', p: 'A single recording becomes a full video episode, an audio episode, short vertical clips for social and quotes for posts. You record once and show up in many places.' },
+  { h: 'Guests bring their audiences and open doors', p: 'Inviting customers, partners, experts and community leaders onto your show builds relationships, and their followers often hear about you through them.' },
+  { h: 'Episodes keep working', p: 'A social post is gone in a day. An episode stays on Spotify, Apple Podcasts and YouTube, where people find it through search and recommendations months later.' },
+];
+
+const steps = [
+  { h: 'Start with who it is for.', p: 'Pick one kind of listener and talk to them. A show for everyone reaches no one.' },
+  { h: 'Choose a topic you can talk about for a year.', p: 'The best shows sit where what you know meets what your audience wants to learn.' },
+  { h: 'Invite guests your audience wants to hear.', p: 'Each guest shares the episode with their own circle, which is how a new show gets its first listeners.' },
+  { h: 'Cut clips and post them.', p: 'Short vertical clips show people what an episode is like and send them to the full version.' },
+  { h: 'Keep a steady schedule.', p: 'Weekly, every other week or monthly all work. Audiences return to shows that arrive when expected.' },
+];
+
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Why start a podcast', url: `${site.url}/why-podcast`, isPartOf: { '@id': `${site.url}/#website` } },
+];
+---
+<Base
+  title="Why start a podcast"
+  description="How a podcast helps you build your business and find your audience: trust, reach, authority, and content that keeps working. Podcast video production in Spokane."
+  schema={schema}
+>
+  <main class="price-wrap">
+    <div class="wrap narrow">
+      <p class="eyebrow">Why podcast</p>
+      <h1>Why a podcast is one of the best ways to build your business and find your audience</h1>
+      <p class="muted" style="font-size:1.1rem">Ads rent attention for as long as you pay. A show builds an audience that comes back, and it gives you a reason to talk to the people you most want to reach.</p>
+    </div>
+
+    <section>
+      <div class="wrap">
+        <h2>What a podcast does for you</h2>
+        <div class="grid cols-3" style="margin-top:24px">
+          {reasons.map((r) => <div class="card"><div class="body"><h3>{r.h}</h3><p class="muted" style="margin:0">{r.p}</p></div></div>)}
+        </div>
+      </div>
+    </section>
+
+    <section class="band-grey">
+      <div class="wrap narrow">
+        <p class="eyebrow">A local example</p>
+        <h2>40,000 impressions in the first two months</h2>
+        <p>We launched a podcast for a local events organization. In its first two months, the show earned more than 40,000 impressions.</p>
+        <p class="muted">Impressions measure reach, not listeners. Still, for a brand new show from a local group, it shows how quickly a podcast can put your name in front of the people you want to reach.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap narrow">
+        <p class="eyebrow">Finding your audience</p>
+        <h2>How a new show gets its first listeners</h2>
+        <ol class="steps">
+          {steps.map((s) => <li><strong>{s.h}</strong> {s.p}</li>)}
+        </ol>
+      </div>
+    </section>
+
+    <section class="band-grey">
+      <div class="wrap narrow">
+        <p class="eyebrow">What it takes</p>
+        <h2>A podcast pays off over time</h2>
+        <p class="muted">A podcast is not an overnight win. Audiences grow with episodes, and the shows that succeed are the ones that keep showing up. That is why we plan the format first and make recording simple: we bring the cameras, lights and microphones, edit every episode, and publish it for you.</p>
+        <p class="muted">That leaves you with the part that matters, which is the conversation.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap narrow">
+        <h2>Ready to plan your show?</h2>
+        <p class="muted">See what a show would cost with the estimator, or tell me about your idea and I will reply with a few questions and a written quote.</p>
+        <div class="actions" style="display:flex;gap:14px;flex-wrap:wrap;margin-top:20px">
+          <a class="btn" href="/#inquire">Plan your podcast</a>
+          <a class="btn ghost" href="/pricing">Cost estimator</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</Base>

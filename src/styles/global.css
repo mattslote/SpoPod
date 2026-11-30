@@ -300,3 +300,4 @@ dialog#contact-modal h2 { margin-top: 0; }
 .field-grid label[hidden] { display: none; }
 .pkg-price s { color: var(--muted); font-weight: 400; margin-right: 4px; }
 .field-grid + .pkgs { margin-top: 14px; }
+.site-footer .links { flex-wrap: wrap; gap: 8px 18px; }

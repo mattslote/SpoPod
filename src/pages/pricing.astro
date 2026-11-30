@@ -37,15 +37,23 @@ const schema = [
             </label>
             <label class="pkg addon">
               <input type="checkbox" id="commit" />
-              <span class="pkg-body"><strong>I'll commit to a one year contract</strong><span class="pkg-note">The one time development fee is waived.</span></span>
+              <span class="pkg-body"><strong>I'll commit to a one year contract</strong><span class="pkg-note">The one time development fee is waived, and the estimate covers 12 months.</span></span>
               <span class="pkg-price">Fee waived</span>
             </label>
           </div>
 
           <h2>Your episodes</h2>
           <div class="field-grid">
-            <label>Episodes
-              <input type="number" id="episodes" inputmode="numeric" min="1" max="200" step="1" value="4" />
+            <label>How often will you record?
+              <select id="freq">
+                <option value="1">Once a month</option>
+                <option value="2">Every other week</option>
+                <option value="4" selected>Once a week</option>
+                <option value="8">Twice a week</option>
+              </select>
+            </label>
+            <label>For how many months?
+              <input type="number" id="months" inputmode="numeric" min="1" max="36" step="1" value="3" />
             </label>
             <label>Cameras
               <select id="cameras">
@@ -85,6 +93,7 @@ const schema = [
           <ul class="est-lines" id="est-lines"></ul>
           <div class="est-total"><span>Estimated total</span><strong id="est-total">$0</strong></div>
           <div class="est-total est-once"><span>Per episode</span><strong id="est-per">$0</strong></div>
+          <div class="est-total est-once"><span>Per month</span><strong id="est-month">$0</strong></div>
           <p class="est-note">Estimates are a starting point. The final price depends on your hosts and guests, your location and how much editing you need.</p>
 
           <form id="est-form" class="est-form" novalidate>
@@ -108,7 +117,9 @@ const schema = [
       var perEl = document.getElementById('est-per');
       var startup = document.getElementById('startup');
       var commit = document.getElementById('commit');
-      var epEl = document.getElementById('episodes');
+      var freqEl = document.getElementById('freq');
+      var monthsEl = document.getElementById('months');
+      var monthEl = document.getElementById('est-month');
       var camEl = document.getElementById('cameras');
       var vertEl = document.getElementById('verticals');
       var dateEl = document.getElementById('start-date');
@@ -116,14 +127,15 @@ const schema = [
       dateEl.min = t.toISOString().slice(0, 10);
 
       function money(n) { return '$' + n.toLocaleString('en-US'); }
-      function episodes() { return Math.min(200, Math.max(1, Math.floor(Number(epEl.value) || 1))); }
+      function months() { return commit.checked && startup.checked ? 12 : Math.min(36, Math.max(1, Math.floor(Number(monthsEl.value) || 1))); }
+      var FREQ = { 1: 'once a month', 2: 'every other week', 4: 'once a week', 8: 'twice a week' };
       function dateText() {
         if (!dateEl.value) return 'not chosen yet';
         var p = dateEl.value.split('-');
         return new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
       }
       function calc() {
-        var n = episodes();
+        var mo = months(), epm = +freqEl.value, n = mo * epm;
         var cams = +camEl.value, v = +vertEl.value;
         var studio = document.querySelector('input[name=space]:checked').value === 'studio';
         var paidV = v - Math.floor(v / 3);
@@ -134,7 +146,7 @@ const schema = [
           if (!waived) total += P.startup;
         }
         var rec = n * P.episode;
-        out.push({ label: 'Recording and editing, ' + n + (n === 1 ? ' episode' : ' episodes') + ' at ' + money(P.episode), amount: rec });
+        out.push({ label: 'Recording and editing, ' + n + (n === 1 ? ' episode' : ' episodes') + ' (' + FREQ[epm] + ' for ' + mo + (mo === 1 ? ' month' : ' months') + ') at ' + money(P.episode), amount: rec });
         total += rec;
         var perEp = P.episode;
         if (cams > 1) {
@@ -152,7 +164,7 @@ const schema = [
           out.push({ label: 'Studio at ' + money(P.studio) + ' per episode', amount: s });
           total += s; perEp += P.studio;
         }
-        return { lines: out, total: total, perEp: perEp, n: n, cams: cams, v: v, studio: studio };
+        return { lines: out, total: total, perEp: perEp, perMonth: perEp * epm, mo: mo, epm: epm, n: n, cams: cams, v: v, studio: studio };
       }
       function render() {
         var r = calc();
@@ -167,10 +179,13 @@ const schema = [
         });
         totalEl.textContent = money(r.total);
         perEl.textContent = money(r.perEp);
+        monthEl.textContent = money(r.perMonth);
+        monthsEl.disabled = commit.checked && startup.checked;
+        if (monthsEl.disabled) monthsEl.value = 12;
       }
-      document.querySelectorAll('#startup, #commit, #cameras, #verticals, input[name=space]').forEach(function (el) { el.addEventListener('change', render); });
-      epEl.addEventListener('input', render);
-      epEl.addEventListener('blur', function () { epEl.value = episodes(); render(); });
+      document.querySelectorAll('#startup, #commit, #freq, #cameras, #verticals, input[name=space]').forEach(function (el) { el.addEventListener('change', render); });
+      monthsEl.addEventListener('input', render);
+      monthsEl.addEventListener('blur', function () { monthsEl.value = months(); render(); });
       render();
 
       var form = document.getElementById('est-form');
@@ -182,12 +197,12 @@ const schema = [
         if (!form.checkValidity()) { form.reportValidity(); return; }
         var r = calc();
         var f = new FormData(form);
-        var text = 'Episodes: ' + r.n + '\nCameras: ' + r.cams + '\nVertical edits per episode: ' + r.v +
+        var text = 'Frequency: ' + FREQ[r.epm] + ' for ' + r.mo + ' months (' + r.n + ' episodes)\nCameras: ' + r.cams + '\nVertical edits per episode: ' + r.v +
           '\nRecording space: ' + (r.studio ? 'needs a studio' : 'own space') +
           '\nOne year contract: ' + (commit.checked ? 'yes' : 'no') +
           '\nPreferred start: ' + dateText() + '\n\n' +
           r.lines.map(function (l) { return '- ' + l.label + ' = ' + money(l.amount) + (l.note ? ' (' + l.note + ')' : ''); }).join('\n') +
-          '\nEstimated total: ' + money(r.total) + '\nPer episode: ' + money(r.perEp);
+          '\nEstimated total: ' + money(r.total) + '\nPer episode: ' + money(r.perEp) + '\nPer month: ' + money(r.perMonth);
         var payload = { name: f.get('name'), email: f.get('email'), message: f.get('message'), website: f.get('website'), estimate: text };
         btn.disabled = true; btn.textContent = 'Sending…';
         try {

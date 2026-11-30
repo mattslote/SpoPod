@@ -207,7 +207,7 @@ dialog#contact-modal h2 { margin-top: 0; }
 @media (hover: none) { .card.peek .peek-more { grid-template-rows: 1fr; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .card.peek, .card.peek .peek-more { transition: none; } }
 
-/* ---- Spokane Podcasts ---- */
+/* ---- Spokane Podcast ---- */
 :root { --accent: #e8a317; --accent-ink: #14110a; --ink: #0e0f13; }
 .site-header { background: var(--ink); color: #fff; border-bottom: 0; }
 .site-header .wrap { height: 72px; }

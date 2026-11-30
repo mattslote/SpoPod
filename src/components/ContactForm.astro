@@ -1,0 +1,83 @@
+<form class="contact" id="podcast-form" novalidate>
+  <div class="row">
+    <label>Name *<input name="name" required autocomplete="name" /></label>
+    <label>Email *<input name="email" type="email" required autocomplete="email" /></label>
+  </div>
+  <div class="row">
+    <label>Phone (optional)<input name="phone" type="tel" autocomplete="tel" /></label>
+    <label>Show or company name<input name="company" autocomplete="organization" /></label>
+  </div>
+  <div class="row">
+    <label>Where is your show?
+      <select name="stage">
+        <option value="">Select…</option>
+        <option>Just an idea</option>
+        <option>Planned, haven't recorded yet</option>
+        <option>Already publishing, want better production</option>
+        <option>Already publishing, want to add video</option>
+      </select>
+    </label>
+    <label>What do you want to publish?
+      <select name="format">
+        <option value="">Not sure yet</option>
+        <option>Video podcast</option>
+        <option>Audio podcast</option>
+        <option>Both, from the same recording</option>
+      </select>
+    </label>
+  </div>
+  <div class="row">
+    <label>How often will you record?
+      <select name="cadence">
+        <option value="">Not sure yet</option>
+        <option>One-time or pilot episode</option>
+        <option>A few episodes per season</option>
+        <option>Monthly</option>
+        <option>Every two weeks</option>
+        <option>Weekly or more</option>
+      </select>
+    </label>
+    <label>Where would we record?
+      <select name="location">
+        <option value="">Not sure yet</option>
+        <option>Your office or venue in the Spokane area</option>
+        <option>Your location elsewhere in the Inland Northwest</option>
+        <option>Somewhere else, outside the region</option>
+        <option>I need a space to record</option>
+      </select>
+    </label>
+  </div>
+  <label>Tell me about your show *<textarea name="message" required placeholder="Topic, hosts and guests, who it's for, where you want to publish, and when you'd like to start."></textarea></label>
+  <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off" /></label></div>
+  <div class="status" role="status" aria-live="polite"></div>
+  <div><button class="btn" type="submit">Send inquiry</button></div>
+</form>
+<script>
+  const w = window as any;
+  const form = document.getElementById('podcast-form') as HTMLFormElement | null;
+  if (form) {
+    const status = form.querySelector('.status') as HTMLElement;
+    const btn = form.querySelector('button[type=submit]') as HTMLButtonElement;
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      status.className = 'status';
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      const data: Record<string, any> = Object.fromEntries(new FormData(form));
+      btn.disabled = true; btn.textContent = 'Sending…';
+      try {
+        const res = await fetch('/api/contact', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) });
+        const out = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(out.error || 'Something went wrong.');
+        form.reset();
+        w.track12?.('generate_lead', { form: 'podcast_inquiry' });
+        status.className = 'status ok';
+        status.textContent = "Thanks! Your inquiry is on its way. I'll get back to you soon.";
+      } catch (err) {
+        status.className = 'status err';
+        status.textContent = (err as Error).message + ' You can also email matt@12acrefilms.com.';
+      } finally {
+        btn.disabled = false; btn.textContent = 'Send inquiry';
+      }
+    });
+  }
+</script>

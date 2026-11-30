@@ -1,0 +1,19 @@
+---
+import site from '../data/site.json';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <strong style="color:var(--text)">{site.name}</strong><br />
+      Spokane, WA · Serving the Inland Northwest<br />
+      <a href={`mailto:${site.email}`}>{site.email}</a>
+    </div>
+    <div class="links">
+      <a href={site.parent}>12 Acre Films</a>
+      <a href={site.instagram} rel="noopener">Instagram</a>
+      <a href="/#inquire">Inquire</a>
+    </div>
+  </div>
+  <div class="wrap copy">© {year} {site.name}, a division of <a href={site.parent}>12 Acre Films</a></div>
+</footer>

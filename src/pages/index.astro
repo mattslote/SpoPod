@@ -1,0 +1,85 @@
+---
+import Base from '../layouts/Base.astro';
+import ContactForm from '../components/ContactForm.astro';
+import site from '../data/site.json';
+
+const faqs = [
+  { q: 'Can you record at our location?', a: 'Yes. We bring cameras, lights and microphones to your office, venue or another space we find together, anywhere in Spokane and the Inland Northwest.' },
+  { q: 'Video, audio, or both?', a: 'Either, or both from the same recording. Many shows publish video to YouTube and social platforms and audio to Apple Podcasts and Spotify.' },
+  { q: 'Do you edit the episodes?', a: 'Yes: clean-up, levels, removing mistakes, intro and outro, and music beds. We can also cut short clips for social media.' },
+  { q: 'Can you help us start a show from scratch?', a: 'Yes. We can help with format, length, guests and episode structure, then handle recording, editing and delivery to your hosting platform.' },
+  { q: 'How much does it cost?', a: 'It depends on how many hosts and guests, how many cameras, how often you record and how much editing you need. Send the form and I will reply with questions and a written quote.' },
+  { q: 'Will you publish the episodes for us?', a: 'We deliver finished files ready for your hosting platform and for each social channel. Ask about options if you want help beyond that.' },
+];
+
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${site.url}/#website`, url: `${site.url}/`, name: site.name, publisher: { '@id': `${site.url}/#business` } },
+  { '@context': 'https://schema.org', '@type': 'Service', name: 'Podcast production and recording', serviceType: 'Podcast production', provider: { '@id': `${site.url}/#business` }, areaServed: ['Spokane, WA', "Coeur d'Alene, ID", 'Pullman, WA', 'Tri-Cities, WA', 'Yakima, WA', 'Missoula, MT'], description: site.description },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+---
+<Base schema={schema}>
+  <section class="hero-home">
+    <div class="inner">
+      <span class="badge">Spokane · Inland Northwest</span>
+      <h1>Podcast video production, start to finish</h1>
+      <p class="lead">We bring the cameras, lights and studio-quality microphones, then record, edit and package your show so you can focus on the conversation.</p>
+      <div class="actions">
+        <a class="btn" href="#inquire">Plan your podcast</a>
+        <a class="btn ghost" href="#process">How it works</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="what-we-do">
+    <div class="wrap">
+      <p class="eyebrow">What we do</p>
+      <h2>Video podcasts and audio podcasts, set up properly</h2>
+      <p class="muted" style="max-width:720px">Clean audio comes first, because audiences forgive imperfect video far more readily than bad sound. We set up for the number of hosts and guests you have, in your space or one we find together.</p>
+      <div class="grid cols-3" style="margin-top:24px">
+        <div class="card"><div class="body"><h3>Record</h3><p class="muted" style="margin:0">Multi-camera video with professional lighting, Shure MV7 mics, a multi-track field recorder, and wireless lavaliers for guests on the move.</p></div></div>
+        <div class="card"><div class="body"><h3>Edit</h3><p class="muted" style="margin:0">Clean-up, levels, mistakes removed, plus intro, outro and music beds. Video, audio, or both from one recording.</p></div></div>
+        <div class="card"><div class="body"><h3>Package</h3><p class="muted" style="margin:0">Short clips and audiograms for social, and delivery files ready for your hosting platform and YouTube.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="process" class="band-grey">
+    <div class="wrap narrow">
+      <p class="eyebrow">Process</p>
+      <h2>Podcast production, start to finish</h2>
+      <ol class="steps">
+        <li><strong>Show planning.</strong> Format, length, guests and episode structure.</li>
+        <li><strong>Recording.</strong> On location or in a studio-style setup, with a sound check before we roll.</li>
+        <li><strong>Editing.</strong> Clean-up, levels, and removing mistakes, with intro, outro and music.</li>
+        <li><strong>Clips.</strong> Short video clips and audiograms for social media.</li>
+        <li><strong>Delivery.</strong> Final files for your hosting platform.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap narrow">
+      <p class="eyebrow">Why 12 Acre</p>
+      <h2>A small team with a long track record</h2>
+      <p class="muted">12 Acre Podcasts is a division of <a href={site.parent}>12 Acre Films</a>. Since 2016, 12 Acre Films has produced video for the Washington State Department of Health, the U.S. FDA, Eastern Washington University, Spokane Parks &amp; Recreation and TEDx Spokane. You work directly with the person behind the camera.</p>
+    </div>
+  </section>
+
+  <section id="faq" class="band-grey">
+    <div class="wrap narrow faq">
+      <p class="eyebrow">FAQ</p>
+      <h2>Common questions</h2>
+      {faqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+    </div>
+  </section>
+
+  <section id="inquire" class="inquire">
+    <div class="wrap narrow">
+      <p class="eyebrow">Inquire</p>
+      <h2>Tell me about your show</h2>
+      <p class="muted">Share what you have in mind. I reply with a few questions and a written quote.</p>
+      <ContactForm />
+    </div>
+  </section>
+</Base>

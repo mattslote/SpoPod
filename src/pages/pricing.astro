@@ -2,20 +2,14 @@
 import Base from '../layouts/Base.astro';
 import site from '../data/site.json';
 
-// DRAFT PRICES. Edit these numbers (dollars) before launch. Everything on the page reads from here.
-const PLANS = [
-  { id: 'pilot', label: 'Pilot episode', note: 'One recording, edited and delivered. A good way to start.', price: 650, per: 'one time' },
-  { id: 'm2', label: '2 episodes a month', note: 'Every two weeks.', price: 1100, per: 'per month' },
-  { id: 'm4', label: '4 episodes a month', note: 'Weekly.', price: 1900, per: 'per month' },
-  { id: 'm8', label: '8 episodes a month', note: 'Twice a week, or a busy season.', price: 3400, per: 'per month' },
-];
-const ADDONS = [
-  { id: 'cam3', label: 'Third camera', note: 'For larger tables or a wider shot.', price: 150, kind: 'recurring' },
-  { id: 'clips', label: 'Social clips', note: 'Short vertical video clips cut from each episode.', price: 300, kind: 'recurring' },
-  { id: 'audio', label: 'Audio podcast version', note: 'Audio files and audiograms from the same recording.', price: 150, kind: 'recurring' },
-  { id: 'plan', label: 'Show planning and launch', note: 'Format, length, guests and episode structure before you record.', price: 400, kind: 'once' },
-  { id: 'travel', label: 'Recording outside Spokane', note: 'We travel anywhere in the Inland Northwest.', price: null, kind: 'recurring' },
-];
+// Prices in dollars. Everything on the page reads from here.
+const P = {
+  startup: 500,      // one time, waived with a 1 year commitment
+  episode: 350,      // recording + edit, one camera
+  extraCamera: 75,   // each additional camera, per episode
+  studio: 200,       // per episode, only if a studio is needed
+  vertical: 75,      // each vertical edit for social; every 3rd one per episode is free
+};
 
 const schema = [
   { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Podcast production cost estimator', url: `${site.url}/pricing`, isPartOf: { '@id': `${site.url}/#website` } },
@@ -23,38 +17,62 @@ const schema = [
 ---
 <Base
   title="Cost estimator"
-  description="Estimate the cost of podcast video production in Spokane: pilot episodes and monthly packages with recording, editing and delivery."
+  description="Estimate the cost of podcast video production in Spokane: recording and editing per episode, extra cameras, studio time and vertical edits for social."
   schema={schema}
 >
   <main class="price-wrap">
     <div class="wrap">
       <p class="eyebrow">Pricing</p>
       <h1>Cost estimator</h1>
-      <p class="muted price-lead">Pick a package and any add-ons to see an estimate. Send it to me and I will confirm the final price once I know your show, your space and your schedule.</p>
+      <p class="muted price-lead">Build an estimate for your show. Send it to me and I will confirm the final price once I know your show, your space and your schedule.</p>
 
       <div class="est-grid">
         <div class="est-card">
-          <h2>Choose a package</h2>
-          <div class="pkgs" role="radiogroup" aria-label="Package">
-            {PLANS.map((p, i) => (
-              <label class="pkg">
-                <input type="radio" name="plan" value={p.id} checked={i === 1} />
-                <span class="pkg-body"><strong>{p.label}</strong><span class="pkg-note">{p.note}</span></span>
-                <span class="pkg-price">${p.price.toLocaleString('en-US')}<small>{p.per}</small></span>
-              </label>
-            ))}
+          <h2>Getting started</h2>
+          <div class="pkgs">
+            <label class="pkg addon">
+              <input type="checkbox" id="startup" checked />
+              <span class="pkg-body"><strong>Show development</strong><span class="pkg-note">We develop the concept, find music and graphics that fit, and settle on an episode format.</span></span>
+              <span class="pkg-price">${P.startup}<small>one time</small></span>
+            </label>
+            <label class="pkg addon">
+              <input type="checkbox" id="commit" />
+              <span class="pkg-body"><strong>I'll commit to a one year contract</strong><span class="pkg-note">The one time development fee is waived.</span></span>
+              <span class="pkg-price">Fee waived</span>
+            </label>
           </div>
 
-          <h2>Add-ons</h2>
-          <p class="opt-help">Add-ons are charged each month on a monthly package, and once on a pilot. Show planning is always a one-time charge.</p>
-          <div class="pkgs">
-            {ADDONS.map((a) => (
-              <label class="pkg addon">
-                <input type="checkbox" class="addon-cb" value={a.id} />
-                <span class="pkg-body"><strong>{a.label}</strong><span class="pkg-note">{a.note}</span></span>
-                <span class="pkg-price">{a.price === null ? 'Price on request' : `+$${a.price.toLocaleString('en-US')}`}{a.price !== null && <small>{a.kind === 'once' ? 'one time' : 'per month'}</small>}</span>
-              </label>
-            ))}
+          <h2>Your episodes</h2>
+          <div class="field-grid">
+            <label>Episodes
+              <input type="number" id="episodes" inputmode="numeric" min="1" max="200" step="1" value="4" />
+            </label>
+            <label>Cameras
+              <select id="cameras">
+                <option value="1">1 camera</option>
+                <option value="2">2 cameras</option>
+                <option value="3">3 cameras</option>
+                <option value="4">4 cameras</option>
+              </select>
+            </label>
+            <label>Vertical edits per episode
+              <select id="verticals">
+                <option value="0">None</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3 (third one free)</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+              </select>
+            </label>
+          </div>
+          <p class="opt-help">Each episode includes recording and editing with one camera, at ${P.episode}. Extra cameras are ${P.extraCamera} each per episode. Vertical edits are short clips cut for social media at ${P.vertical} each, and in every group of three the third is free.</p>
+
+          <h2>Where will we record?</h2>
+          <div class="pkgs" role="radiogroup" aria-label="Recording space">
+            <label class="pkg"><input type="radio" name="space" value="own" checked /><span class="pkg-body"><strong>My own space</strong><span class="pkg-note">Your office, venue or another location. No studio fee.</span></span><span class="pkg-price">Included</span></label>
+            <label class="pkg"><input type="radio" name="space" value="studio" /><span class="pkg-body"><strong>I need a studio</strong><span class="pkg-note">Charged for each episode.</span></span><span class="pkg-price">+${P.studio}<small>per episode</small></span></label>
           </div>
 
           <h2>When would you like to start?</h2>
@@ -65,9 +83,8 @@ const schema = [
         <div class="est-card est-summary" aria-live="polite">
           <h2>Your estimate</h2>
           <ul class="est-lines" id="est-lines"></ul>
-          <div class="est-total"><span id="est-total-label">Estimated total</span><strong id="est-total">$0</strong></div>
-          <div class="est-total est-once" id="est-once-row" hidden><span>Plus one-time</span><strong id="est-once">$0</strong></div>
-          <p class="est-note" id="est-unpriced" hidden>The total doesn't include items marked "price on request." I'll send you a price for those.</p>
+          <div class="est-total"><span>Estimated total</span><strong id="est-total">$0</strong></div>
+          <div class="est-total est-once"><span>Per episode</span><strong id="est-per">$0</strong></div>
           <p class="est-note">Estimates are a starting point. The final price depends on your hosts and guests, your location and how much editing you need.</p>
 
           <form id="est-form" class="est-form" novalidate>
@@ -83,63 +100,77 @@ const schema = [
     </div>
   </main>
 
-  <script is:inline define:vars={{ PLANS, ADDONS }}>
+  <script is:inline define:vars={{ P }}>
     (function () {
       var w = window;
-      var plans = {}; PLANS.forEach(function (p) { plans[p.id] = p; });
-      var addons = {}; ADDONS.forEach(function (a) { addons[a.id] = a; });
       var lines = document.getElementById('est-lines');
       var totalEl = document.getElementById('est-total');
-      var totalLabel = document.getElementById('est-total-label');
-      var onceRow = document.getElementById('est-once-row');
-      var onceEl = document.getElementById('est-once');
-      var unpricedEl = document.getElementById('est-unpriced');
+      var perEl = document.getElementById('est-per');
+      var startup = document.getElementById('startup');
+      var commit = document.getElementById('commit');
+      var epEl = document.getElementById('episodes');
+      var camEl = document.getElementById('cameras');
+      var vertEl = document.getElementById('verticals');
       var dateEl = document.getElementById('start-date');
       var t = new Date(); t.setMinutes(t.getMinutes() - t.getTimezoneOffset());
       dateEl.min = t.toISOString().slice(0, 10);
 
       function money(n) { return '$' + n.toLocaleString('en-US'); }
+      function episodes() { return Math.min(200, Math.max(1, Math.floor(Number(epEl.value) || 1))); }
       function dateText() {
         if (!dateEl.value) return 'not chosen yet';
         var p = dateEl.value.split('-');
         return new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
       }
       function calc() {
-        var plan = plans[document.querySelector('input[name=plan]:checked').value];
-        var pilot = plan.per === 'one time';
-        var recurring = pilot ? 0 : plan.price, once = pilot ? plan.price : 0, unpriced = false;
-        var out = [{ label: plan.label, amount: plan.price, per: plan.per }];
-        document.querySelectorAll('.addon-cb:checked').forEach(function (cb) {
-          var a = addons[cb.value];
-          if (a.price === null) { out.push({ label: a.label, amount: null }); unpriced = true; return; }
-          var isOnce = pilot || a.kind === 'once';
-          if (isOnce) once += a.price; else recurring += a.price;
-          out.push({ label: a.label, amount: a.price, per: isOnce ? 'one time' : 'per month' });
-        });
-        return { lines: out, recurring: recurring, once: once, unpriced: unpriced, pilot: pilot, plan: plan };
+        var n = episodes();
+        var cams = +camEl.value, v = +vertEl.value;
+        var studio = document.querySelector('input[name=space]:checked').value === 'studio';
+        var paidV = v - Math.floor(v / 3);
+        var out = [], total = 0;
+        if (startup.checked) {
+          var waived = commit.checked;
+          out.push({ label: 'Show development', note: waived ? 'waived with a one year contract' : 'one time', amount: waived ? 0 : P.startup });
+          if (!waived) total += P.startup;
+        }
+        var rec = n * P.episode;
+        out.push({ label: 'Recording and editing, ' + n + (n === 1 ? ' episode' : ' episodes') + ' at ' + money(P.episode), amount: rec });
+        total += rec;
+        var perEp = P.episode;
+        if (cams > 1) {
+          var c = (cams - 1) * P.extraCamera * n;
+          out.push({ label: (cams - 1) + ' extra ' + (cams === 2 ? 'camera' : 'cameras') + ' at ' + money(P.extraCamera) + ' per episode', amount: c });
+          total += c; perEp += (cams - 1) * P.extraCamera;
+        }
+        if (v > 0) {
+          var vc = paidV * P.vertical * n;
+          out.push({ label: v + ' vertical ' + (v === 1 ? 'edit' : 'edits') + ' per episode' + (v >= 3 ? ' (' + Math.floor(v / 3) + ' free)' : ''), amount: vc });
+          total += vc; perEp += paidV * P.vertical;
+        }
+        if (studio) {
+          var s = P.studio * n;
+          out.push({ label: 'Studio at ' + money(P.studio) + ' per episode', amount: s });
+          total += s; perEp += P.studio;
+        }
+        return { lines: out, total: total, perEp: perEp, n: n, cams: cams, v: v, studio: studio };
       }
       function render() {
         var r = calc();
+        commit.disabled = !startup.checked;
         lines.textContent = '';
         r.lines.forEach(function (l) {
           var li = document.createElement('li');
           var a = document.createElement('span'); a.textContent = l.label;
-          var b = document.createElement('span'); b.textContent = l.amount === null ? 'Price on request' : money(l.amount) + (l.per ? ' ' + l.per : '');
+          var b = document.createElement('span'); b.textContent = money(l.amount);
           li.appendChild(a); li.appendChild(b); lines.appendChild(li);
+          if (l.note) { var sub = document.createElement('li'); sub.className = 'sub'; sub.textContent = l.note; lines.appendChild(sub); }
         });
-        if (r.pilot) {
-          totalLabel.textContent = 'Estimated total';
-          totalEl.textContent = money(r.once);
-          onceRow.hidden = true;
-        } else {
-          totalLabel.textContent = 'Estimated per month';
-          totalEl.textContent = money(r.recurring);
-          onceRow.hidden = !r.once;
-          onceEl.textContent = money(r.once);
-        }
-        unpricedEl.hidden = !r.unpriced;
+        totalEl.textContent = money(r.total);
+        perEl.textContent = money(r.perEp);
       }
-      document.querySelectorAll('input[name=plan], .addon-cb').forEach(function (el) { el.addEventListener('change', render); });
+      document.querySelectorAll('#startup, #commit, #cameras, #verticals, input[name=space]').forEach(function (el) { el.addEventListener('change', render); });
+      epEl.addEventListener('input', render);
+      epEl.addEventListener('blur', function () { epEl.value = episodes(); render(); });
       render();
 
       var form = document.getElementById('est-form');
@@ -151,9 +182,12 @@ const schema = [
         if (!form.checkValidity()) { form.reportValidity(); return; }
         var r = calc();
         var f = new FormData(form);
-        var text = 'Package: ' + r.plan.label + '\nPreferred start: ' + dateText() + '\n\n' +
-          r.lines.map(function (l) { return '- ' + l.label + ' = ' + (l.amount === null ? 'price on request' : money(l.amount) + (l.per ? ' ' + l.per : '')); }).join('\n') +
-          '\n' + (r.pilot ? 'Estimated total: ' + money(r.once) : 'Estimated per month: ' + money(r.recurring) + (r.once ? '\nPlus one-time: ' + money(r.once) : ''));
+        var text = 'Episodes: ' + r.n + '\nCameras: ' + r.cams + '\nVertical edits per episode: ' + r.v +
+          '\nRecording space: ' + (r.studio ? 'needs a studio' : 'own space') +
+          '\nOne year contract: ' + (commit.checked ? 'yes' : 'no') +
+          '\nPreferred start: ' + dateText() + '\n\n' +
+          r.lines.map(function (l) { return '- ' + l.label + ' = ' + money(l.amount) + (l.note ? ' (' + l.note + ')' : ''); }).join('\n') +
+          '\nEstimated total: ' + money(r.total) + '\nPer episode: ' + money(r.perEp);
         var payload = { name: f.get('name'), email: f.get('email'), message: f.get('message'), website: f.get('website'), estimate: text };
         btn.disabled = true; btn.textContent = 'Sending…';
         try {
@@ -161,8 +195,9 @@ const schema = [
           var out = await res.json().catch(function () { return {}; });
           if (!res.ok) throw new Error(out.error || 'Something went wrong.');
           if (w.track12) w.track12('generate_lead', { form: 'estimate' });
-          if (w.gtag) w.gtag('event', 'send_estimate', { value: r.pilot ? r.once : r.recurring, currency: 'USD' });
+          if (w.gtag) w.gtag('event', 'send_estimate', { value: r.total, currency: 'USD' });
           form.reset();
+          render();
           status.className = 'status ok';
           status.textContent = "Thanks! Your estimate is on its way. I'll get back to you soon.";
         } catch (err) {

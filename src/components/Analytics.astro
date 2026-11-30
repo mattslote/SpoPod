@@ -1,9 +1,17 @@
 ---
 import site from '../data/site.json';
 const ga = (site as any).ga4Id as string | undefined;
+const gtm = (site as any).gtmId as string | undefined;
 const px = (site as any).metaPixelId as string | undefined;
 ---
-{ga && (<>
+{gtm && (
+  <script is:inline define:vars={{ gtm }}>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',gtm);
+  </script>
+)}
+{ga && !gtm && (<>
   <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${ga}`}></script>
   <script is:inline define:vars={{ ga }}>
     window.dataLayer = window.dataLayer || [];
@@ -19,7 +27,7 @@ const px = (site as any).metaPixelId as string | undefined;
     fbq('track', 'PageView');
   </script>
 )}
-{(ga || px) && (
+{(ga || gtm || px) && (
   <script is:inline>
     window.track12 = function (name, params) {
       try { if (window.gtag) gtag('event', name, params || {}); } catch (e) {}

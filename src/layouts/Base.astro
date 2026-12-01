@@ -24,6 +24,7 @@ const ld = {
   foundingDate: '2016',
   founder: { '@type': 'Person', name: 'Matt Slotemaker' },
   email: site.email,
+  telephone: site.phoneTel,
   areaServed: ['Spokane', 'Spokane Valley', "Coeur d'Alene", 'Pullman', 'Tri-Cities', 'Yakima', 'Missoula'],
   address: { '@type': 'PostalAddress', addressLocality: 'Spokane', addressRegion: 'WA', addressCountry: 'US' },
   sameAs: [site.parent, site.facebook],
@@ -72,7 +73,7 @@ const ld = {
         <button type="button" class="dlg-close" aria-label="Close" data-close>&times;</button>
         <p class="eyebrow">Inquire</p>
         <h2 id="inquire-title">Tell me about your show</h2>
-        <p class="muted">Share what you have in mind. I reply with a few questions and a written quote.</p>
+        <p class="muted">Share what you have in mind. I reply with a few questions and a written quote. Prefer to talk? Call <a href={`tel:${site.phoneTel}`}>{site.phone}</a>.</p>
         <ContactForm />
       </div>
     </dialog>

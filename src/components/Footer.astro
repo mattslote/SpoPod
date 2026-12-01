@@ -7,7 +7,7 @@ const year = new Date().getFullYear();
     <div>
       <strong style="color:var(--text)">{site.name}</strong><br />
       Spokane, WA · Serving the Inland Northwest<br />
-      <a href={`mailto:${site.email}`}>{site.email}</a>
+      <a href={`tel:${site.phoneTel}`}>{site.phone}</a> · <a href={`mailto:${site.email}`}>{site.email}</a>
     </div>
     <div class="links">
       <a href={site.parent}>12 Acre Films</a>

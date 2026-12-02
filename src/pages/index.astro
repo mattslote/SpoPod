@@ -9,21 +9,29 @@ const faqs = [
   { q: 'Can you help us start a show from scratch?', a: 'Yes. We can help with format, length, guests and episode structure, then handle recording, editing and delivery to your hosting platform.' },
   { q: 'How much does it cost?', a: 'It depends on how many hosts and guests, how many cameras, how often you record and how much editing you need. Try the cost estimator on the Pricing page, or send the form and I will reply with questions and a written quote.' },
   { q: 'Do you make produced or narrative podcasts?', a: 'Yes. Our pricing is built for standard interview-style shows. A produced podcast, such as a scripted or narrative series, is priced per hour of production and starts with a conversation about what you have in mind. Send the inquiry form and we will set up a call.' },
+  { q: 'Do you have a podcast studio in Spokane?', a: 'I record in a studio-style setup in your space, which is free, or in a studio space we book together for $200 more per episode. Either way you get professional lighting, cameras and Shure MV7 microphones.' },
+  { q: 'What microphones do you use?', a: 'Shure MV7 podcast microphones for hosts and guests, a multi-track field recorder, and wireless lavaliers for guests on the move. Clean, high-quality audio comes first.' },
+  { q: 'How much does podcast production cost in Spokane?', a: 'A standard interview-style episode is $350, which includes recording, editing with one camera and free publishing to Spotify, Apple Podcasts and YouTube. Extra cameras are $75 each per episode, and vertical clips for social are $75 each, with the third one free. Show development is $500 one time and free with a 12-month or longer term.' },
+  { q: 'Do you work outside Spokane?', a: 'Yes. I record in Spokane, Spokane Valley, Cheney, Medical Lake, Airway Heights, Liberty Lake, Coeur d\'Alene and across the Inland Northwest.' },
   { q: 'Will you publish the episodes for us?', a: 'Yes, and it is free. I publish your episodes to Spotify, Apple Podcasts and the other popular podcast platforms, and to your YouTube channel once you give me access to it, so every episode goes live everywhere at once.' },
 ];
 
 const schema = [
   { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${site.url}/#website`, url: `${site.url}/`, name: site.name, publisher: { '@id': `${site.url}/#business` } },
-  { '@context': 'https://schema.org', '@type': 'Service', name: 'Podcast production and recording', serviceType: 'Podcast production', provider: { '@id': `${site.url}/#business` }, areaServed: ['Spokane, WA', "Coeur d'Alene, ID", 'Pullman, WA', 'Tri-Cities, WA', 'Yakima, WA', 'Missoula, MT'], description: site.description },
+  { '@context': 'https://schema.org', '@type': 'Service', name: 'Podcast production and recording', serviceType: 'Podcast production', provider: { '@id': `${site.url}/#business` }, areaServed: ['Spokane, WA', 'Spokane Valley, WA', 'Cheney, WA', 'Medical Lake, WA', 'Airway Heights, WA', "Coeur d'Alene, ID", 'Pullman, WA', 'Tri-Cities, WA', 'Yakima, WA', 'Missoula, MT'], description: site.description },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
 ];
 ---
-<Base schema={schema}>
+<Base
+  title="Spokane Podcast Studio & Video Podcast Production"
+  description="Spokane podcast production: multi-camera video podcast recording, editing, social clips and free publishing to Spotify, Apple Podcasts and YouTube. Shure MV7 audio. Episodes from $350."
+  schema={schema}
+>
   <section class="hero-home">
     <div class="inner">
       <span class="badge">Spokane · Inland Northwest</span>
-      <h1>Podcast video production, start to finish</h1>
-      <p class="lead">We bring the cameras, lights and studio-quality microphones, then record, edit and package your show so you can focus on the conversation.</p>
+      <h1>Spokane podcast production: recording, editing &amp; publishing</h1>
+      <p class="lead">Spokane video podcast production, start to finish. We bring the cameras, lights and Shure MV7 microphones, then record, edit and publish your show so you can focus on the conversation. Episodes from $350.</p>
       <div class="actions">
         <a class="btn" href="#inquire">Plan your podcast</a>
         <a class="btn ghost" href="#process">How it works</a>
@@ -44,6 +52,21 @@ const schema = [
         <div class="card"><div class="body"><h3>Edit</h3><p class="muted" style="margin:0">Clean-up, levels, mistakes removed, plus intro, outro and music beds. Video, audio, or both from one recording.</p></div></div>
         <div class="card"><div class="body"><h3>Package</h3><p class="muted" style="margin:0">Short clips and audiograms for social, plus free publishing to Spotify, YouTube, Apple Podcasts and the other popular platforms.</p></div></div>
       </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap narrow">
+      <p class="eyebrow">Pricing</p>
+      <h2>Spokane podcast production pricing</h2>
+      <p class="muted">Each standard episode is $350 and includes recording, editing with one camera, and free publishing to Spotify, Apple Podcasts, YouTube and other popular platforms.</p>
+      <ul class="muted">
+        <li>Extra cameras: $75 each per episode, up to 4 cameras</li>
+        <li>Vertical clips for social media: $75 each, up to 3 per episode, and the third is free</li>
+        <li>Studio space: add $200 per episode, and recording in your own space is free</li>
+        <li>Show development: $500 one time, free with a 12-month or longer term</li>
+      </ul>
+      <p class="muted">Build your own estimate with the <a href="/pricing">podcast cost estimator</a>.</p>
     </div>
   </section>
 
@@ -73,7 +96,7 @@ const schema = [
     <div class="wrap narrow faq">
       <p class="eyebrow">FAQ</p>
       <h2>Common questions</h2>
-      {faqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+      {faqs.map((f) => <details><summary><h3 style="display:inline;font:inherit;margin:0">{f.q}</h3></summary><p>{f.a}</p></details>)}
     </div>
   </section>
 
